@@ -1,0 +1,49 @@
+{% extends "template.html" %}
+{% block conteudo %}
+
+<div class="container py-5 text-center">
+    <!-- Área que será alterada após o "pagamento" -->
+    <div id="area-pagamento">
+        <h1 class="display-4 fw-bold text-dark">FINALIZAR PEDIDO</h1>
+        <p class="lead">Escaneie o QR Code abaixo para garantir seu **Shape Capilar**.</p>
+
+        <div class="my-5 p-4 bg-white d-inline-block shadow-lg rounded-4 border border-warning">
+            <!-- Simulação de QR Code (Pode usar uma imagem real ou um ícone) -->
+            <i class="fas fa-qrcode display-1 text-dark mb-3"></i>
+            <h4 class="fw-bold">PIX COPIA E COLA</h4>
+            <div class="bg-light p-2 rounded border mb-3">
+                <code>00020101021226580014br.gov.bcb.pix0136...</code>
+            </div>
+            <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=ShapeCapilar" alt="QR Code Pix" class="img-fluid">
+        </div>
+
+        <div class="mt-4">
+            <div class="spinner-border text-warning me-2" role="status"></div>
+            <span class="fs-5 fw-bold text-muted">Aguardando confirmação do banco...</span>
+        </div>
+    </div>
+</div>
+
+<!-- Lógica para simular a confirmação e o refresh -->
+<script>
+    // Após 5 segundos (5000ms), a página vai "confirmar" o pagamento
+    setTimeout(function() {
+        // Seleciona a área de pagamento e troca o conteúdo
+        document.getElementById('area-pagamento').innerHTML = `
+            <div class="animate__animated animate__zoomIn">
+                <i class="fas fa-check-circle text-success display-1 mb-4"></i>
+                <h1 class="display-3 fw-bold text-success">PAGAMENTO CONFIRMADO!</h1>
+                <h2 class="text-dark">Obrigado por comprar nosso produto.</h2>
+                <p class="lead mt-3">Seu Kit Shape Capilar já está sendo preparado para o envio.</p>
+                <hr class="my-4">
+                <p class="text-muted">Você receberá o código de rastreio no seu e-mail em instantes.</p>
+                <a href="/" class="btn btn-dark btn-lg px-5 rounded-pill mt-3">VOLTAR PARA A HOME</a>
+            </div>
+        `;
+        
+        // Opcional: Se você quiser que o navegador dê um REFRESH real para outra rota:
+        // window.location.href = "{{ url_for('sucesso') }}";
+    }, 6000); // 6 segundos de espera
+</script>
+
+{% endblock %}

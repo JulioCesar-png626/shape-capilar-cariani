@@ -1,0 +1,96 @@
+{% extends "template.html" %}
+{% block conteudo %}
+
+<div class="container py-5">
+    <!-- Slogan de Alto Impacto -->
+    <div class="text-center mb-5">
+        <h1 class="display-3 fw-bold text-dark mb-2">SHAPE CAPILAR</h1>
+        <div class="bg-warning d-inline-block px-4 py-2 rounded-3 shadow-sm">
+            <h2 class="text-dark fw-bold mb-0 text-uppercase">Fios Inquebráveis. Estética de Elite.</h2>
+        </div>
+        <p class="lead text-muted mt-3 fs-4">A evolução tecnológica que transforma a densidade e a força da sua fibra capilar.</p>
+    </div>
+
+    <!-- Seção Antes e Depois -->
+    <div class="row justify-content-center align-items-center bg-white p-5 rounded-5 shadow-lg border border-light">
+        
+        <!-- Estado Inicial -->
+        <div class="col-md-4 text-center">
+            <div class="card border-0 shadow-sm overflow-hidden rounded-4">
+                <img src="{{ url_for('static', filename='img/antes.jpg') }}" class="card-img-top img-fluid" alt="Fibra capilar enfraquecida">
+                <div class="card-body bg-secondary text-white">
+                    <h5 class="fw-bold mb-0 text-uppercase">Fibra Fragilizada</h5>
+                    <p class="small mb-0">Baixa densidade e quebra constante</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Transição -->
+        <div class="col-md-2 text-center my-4 my-md-0">
+            <div class="d-flex flex-column align-items-center">
+                <i class="fas fa-arrow-right display-3 text-warning d-none d-md-block"></i>
+                <i class="fas fa-arrow-down display-3 text-warning d-md-none"></i>
+                <span class="badge bg-dark px-3 py-2 mt-3 rounded-pill">TECNOLOGIA ANABÓLICA</span>
+            </div>
+        </div>
+
+        <!-- Estado Final -->
+        <div class="col-md-4 text-center">
+            <div class="card border-warning border-3 shadow-lg scale-up overflow-hidden rounded-4">
+                <img src="{{ url_for('static', filename='img/depois.jpg') }}" class="card-img-top img-fluid" alt="Fios fortes e sedosos">
+                <div class="card-body bg-dark text-warning">
+                    <h5 class="fw-bold mb-0 text-uppercase">Resultado Shape</h5>
+                    <p class="small mb-0 text-white">Fios 3x mais grossos e sedosos</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Texto de Credibilidade -->
+    <div class="row justify-content-center mt-5">
+        <div class="col-md-10">
+            <div class="row text-center g-4">
+                <div class="col-md-4">
+                    <i class="fas fa-shield-alt text-warning fa-3x mb-3"></i>
+                    <h5 class="fw-bold">Proteção Total</h5>
+                    <p class="text-muted">Fios resistentes à tração e ao calor.</p>
+                </div>
+                <div class="col-md-4">
+                    <i class="fas fa-gem text-warning fa-3x mb-3"></i>
+                    <h5 class="fw-bold">Brilho Intenso</h5>
+                    <p class="text-muted">Sedosidade profunda desde a primeira aplicação.</p>
+                </div>
+                <div class="col-md-4">
+                    <i class="fas fa-dna text-warning fa-3x mb-3"></i>
+                    <h5 class="fw-bold">Bio-Reconstrução</h5>
+                    <p class="text-muted">Ação direta no córtex da fibra capilar.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Botão de Ação FINAL -->
+    <div class="text-center mt-5">
+        <p class="fw-bold text-dark mb-3">PRONTO PARA TER O CABELO MAIS FORTE DA SUA VIDA?</p>
+        <a href="{{ url_for('pagamento') }}" class="btn btn-warning btn-xl px-5 py-3 fw-bold rounded-pill shadow-lg animate-pulse">
+            <i class="fas fa-shopping-cart me-2"></i> GARANTIR MEU KIT AGORA
+        </a>
+    </div>
+</div>
+
+<style>
+    .scale-up { transform: scale(1.08); transition: 0.3s; }
+    .scale-up:hover { transform: scale(1.1); }
+    
+    .animate-pulse {
+        animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+        0% { box-shadow: 0 0 0 0 rgba(255, 193, 7, 0.7); }
+        70% { box-shadow: 0 0 0 15px rgba(255, 193, 7, 0); }
+        100% { box-shadow: 0 0 0 0 rgba(255, 193, 7, 0); }
+    }
+</style>
+
+{% endblock %}

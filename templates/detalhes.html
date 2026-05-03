@@ -1,0 +1,101 @@
+{% extends "template.html" %}
+{% block conteudo %}
+
+<div class="container py-5">
+    <!-- Seção: A Explosão Capilar com Cariani -->
+    <div class="row align-items-center mb-5">
+        <div class="col-lg-6">
+            <h1 class="display-3 fw-bold text-dark">Efeito <span class="text-warning">BIRL!</span></h1>
+            <h3 class="fw-bold">Nascimento Capilar de Elite</h3>
+            <p class="lead mt-3">
+                Esqueça as fórmulas lentas. O <strong>Shape Capilar</strong> força o seu folículo a entrar em estado de choque. É o tônico aprovado por quem entende de performance para o seu cabelo "meter o shape" em tempo recorde.
+            </p>
+            <ul class="list-unstyled mt-4">
+                <li class="mb-3"><i class="fas fa-fire text-warning me-2"></i> <strong>Hipertrofia do Bulbo:</strong> O fio nasce com o triplo da espessura padrão.</li>
+                <li class="mb-3"><i class="fas fa-bolt text-warning me-2"></i> <strong>Crescimento Turbo:</strong> O cabelo não cresce, ele é ejetado para fora com força.</li>
+                <li class="mb-3"><i class="fas fa-dumbbell text-warning me-2"></i> <strong>Resistência de Aço:</strong> O fio nasce tão forte que é impossível de cair.</li>
+            </ul>
+        </div>
+        
+        <!-- Foto do Cariani com Efeito de Destaque -->
+        <div class="col-lg-6 text-center position-relative">
+            <div class="cariani-container">
+                <img src="{{ url_for('static', filename='E-av3UBX0AI8pm7.png') }}" alt="Renato Cariani Aprova" class="img-fluid floating-img">
+                <div class="position-absolute top-50 start-50 translate-middle z-index-minus">
+                    <div class="bg-warning rounded-circle shadow-lg" style="width: 300px; height: 300px; opacity: 0.2;"></div>
+                </div>
+                <div class="mt-3">
+                    <span class="badge bg-danger fs-4 p-3 shadow-lg">PRODUTO DE ELITE</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tabela Comparativa -->
+    <div class="py-5 text-center">
+        <h3 class="fw-bold mb-4 text-uppercase">A Ciência por trás do Shape</h3>
+        <div class="table-responsive">
+            <table class="table table-hover table-bordered border-warning">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Ativo Primário</th>
+                        <th>Função no Couro Cabeludo</th>
+                        <th>Efeito Visível</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Creatina Folcular</strong></td>
+                        <td>Explosão de energia no bulbo</td>
+                        <td>Crescimento de 2cm/semana</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Whey Protein Isolado</strong></td>
+                        <td>Reconstrução da fibra capilar</td>
+                        <td>Fio que não quebra nem com martelo</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Cafeína Anidra</strong></td>
+                        <td>Desperta folículos dorminhocos</td>
+                        <td>Fim da calvície em 24h</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Botões de Ação Final -->
+    <div class="text-center mt-5 d-grid gap-3 d-sm-flex justify-content-sm-center">
+        <a href="{{ url_for('teste') }}" class="btn btn-warning btn-lg px-5 py-3 fw-bold rounded-pill shadow-lg animate-bounce">
+            <i class="fas fa-arrow-right me-2"></i> VER FIOS FORTES E SEDOSOS
+        </a>
+    </div>
+</div>
+
+<style>
+    /* Estilo para a imagem não ficar gigante e ter um movimento leve */
+    .floating-img {
+        max-height: 500px;
+        filter: drop-shadow(0 10px 15px rgba(0,0,0,0.3));
+        transition: transform 0.3s ease;
+    }
+    
+    .floating-img:hover {
+        transform: scale(1.05);
+    }
+
+    .z-index-minus {
+        z-index: -1;
+    }
+
+    .animate-bounce:hover {
+        animation: bounce 0.5s infinite;
+    }
+    
+    @keyframes bounce {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-10px); }
+    }
+</style>
+
+{% endblock %}

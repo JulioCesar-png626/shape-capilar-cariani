@@ -1,0 +1,114 @@
+{% extends "template.html" %}
+{% block conteudo %}
+
+<!-- 1. HERO SECTION (O Impacto) -->
+<section class="py-5 text-center shadow-lg mb-5" style="background: linear-gradient(135deg, #001529 0%, #003366 100%); color: white; border-radius: 20px;">
+    <div class="container py-5">
+        <h1 class="display-3 fw-bold mb-4">O Shape Capilar de Elite</h1>
+        <p class="lead fs-3 mb-5 text-warning fw-bold">A solução definitiva de Renato Cariani para sua autoestima.</p>
+        <a href="#duvidas" class="btn btn-outline-light btn-lg px-5 rounded-pill me-3">Saber Mais</a>
+        <a href="{{ url_for('cadastro') }}" class="btn btn-warning btn-lg px-5 fw-bold rounded-pill shadow pulse-button">QUERO AGORA</a>
+    </div>
+</section>
+
+<!-- 2. POR QUE ESCOLHER? (Benefícios) -->
+<section class="py-5">
+    <div class="container">
+        <div class="row text-center g-4">
+            <div class="col-md-4">
+                <i class="fas fa-vial fa-3x text-warning mb-3"></i>
+                <h4 class="fw-bold">Fórmula Científica</h4>
+                <p class="text-muted">Testado em laboratório para garantir o crescimento real do bulbo capilar.</p>
+            </div>
+            <div class="col-md-4">
+                <i class="fas fa-bolt fa-3x text-warning mb-3"></i>
+                <h4 class="fw-bold">Resultado Rápido</h4>
+                <p class="text-muted">Sinta a diferença na densidade do cabelo já nas primeiras semanas de uso.</p>
+            </div>
+            <div class="col-md-4">
+                <i class="fas fa-medal fa-3x text-warning mb-3"></i>
+                <h4 class="fw-bold">Garantia Cariani</h4>
+                <p class="text-muted">Alta performance ou seu dinheiro de volta. Foco total no resultado.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<hr class="my-5">
+
+<!-- 3. FAQ / TIRANDO DÚVIDAS -->
+<section id="duvidas" class="py-5 bg-light rounded-4 p-4">
+    <div class="container">
+        <h2 class="text-center fw-bold mb-5">Dúvidas Frequentes</h2>
+        <div class="accordion" id="accordionFaq">
+            
+            <!-- Dúvida 1 -->
+            <div class="accordion-item mb-3 border-0 shadow-sm">
+                <h2 class="accordion-header">
+                    <button class="accordion-button collapsed fw-bold" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne">
+                        O produto tem contraindicações?
+                    </button>
+                </h2>
+                <div id="collapseOne" class="accordion-collapse collapse" data-bs-parent="#accordionFaq">
+                    <div class="accordion-body">
+                        Não! Nossa fórmula é 100% natural e segura para qualquer tipo de couro cabeludo.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dúvida 2 -->
+            <div class="accordion-item mb-3 border-0 shadow-sm">
+                <h2 class="accordion-header">
+                    <button class="accordion-button collapsed fw-bold" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo">
+                        Em quanto tempo vejo resultado?
+                    </button>
+                </h2>
+                <div id="collapseTwo" class="accordion-collapse collapse" data-bs-parent="#accordionFaq">
+                    <div class="accordion-body">
+                        Os primeiros resultados de preenchimento surgem entre 15 a 30 dias de uso contínuo.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dúvida 3 -->
+            <div class="accordion-item mb-3 border-0 shadow-sm">
+                <h2 class="accordion-header">
+                    <button class="accordion-button collapsed fw-bold" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree">
+                        Como devo aplicar?
+                    </button>
+                </h2>
+                <div id="collapseThree" class="accordion-collapse collapse" data-bs-parent="#accordionFaq">
+                    <div class="accordion-body">
+                        Basta aplicar 5 gotas na região afetada antes de dormir e massagear levemente.
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- 4. CTA FINAL (O Fechamento) -->
+<section class="py-5 text-center mt-5">
+    <div class="container py-5 border-top">
+        <h2 class="display-6 fw-bold">Pronto para mudar de vida?</h2>
+        <p class="mb-4 text-muted">A solução que você buscava está a um clique de distância.</p>
+        <a href="{{ url_for('cadastro') }}" class="btn btn-dark btn-xl px-5 py-3 fw-bold rounded-pill">
+            QUERO SABER MAIS (ADQUIRIR)
+        </a>
+    </div>
+</section>
+
+<!-- CSS Simples para o Botão Pulsar -->
+<style>
+    .pulse-button {
+        animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+        0% { transform: scale(1); }
+        70% { transform: scale(1.05); box-shadow: 0 0 0 10px rgba(255, 193, 7, 0); }
+        100% { transform: scale(1); }
+    }
+</style>
+
+{% endblock %}

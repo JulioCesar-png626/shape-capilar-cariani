@@ -1,0 +1,68 @@
+{% extends "template.html" %}
+{% block conteudo %}
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <!-- Card de Cadastro -->
+            <div class="card shadow-lg border-0 rounded-4">
+                <div class="card-header bg-dark text-white text-center py-4">
+                    <h2 class="fw-bold mb-0">MATRÍCULA NO SHAPE</h2>
+                    <p class="small text-warning mb-0">Insira seus dados para gerar o faturamento</p>
+                </div>
+                
+                <div class="card-body p-5">
+                    <form method="POST" action="{{ url_for('cadastro') }}">
+                        {{ form.csrf_token }}
+
+                        <!-- Nome -->
+                        <div class="mb-4">
+                            <label class="form-label fw-bold"><i class="fas fa-user me-2 text-warning"></i>Nome Completo</label>
+                            {{ form.nome_completo(class="form-control form-control-lg", placeholder="Como no RG") }}
+                        </div>
+
+                        <!-- Email -->
+                        <div class="mb-4">
+                            <label class="form-label fw-bold"><i class="fas fa-envelope me-2 text-warning"></i>E-mail</label>
+                            {{ form.email(class="form-control form-control-lg", placeholder="exemplo@gmail.com") }}
+                        </div>
+
+                        <div class="row">
+                            <!-- CPF -->
+                            <div class="col-md-6 mb-4">
+                                <label class="form-label fw-bold"><i class="fas fa-id-card me-2 text-warning"></i>CPF</label>
+                                {{ form.cpf(class="form-control form-control-lg", id="cpf", placeholder="000.000.000-00") }}
+                            </div>
+                            
+                            <!-- CEP -->
+                            <div class="col-md-6 mb-4">
+                                <label class="form-label fw-bold"><i class="fas fa-map-marker-alt me-2 text-warning"></i>CEP</label>
+                                {{ form.cep(class="form-control form-control-lg", id="cep", placeholder="00000-000") }}
+                            </div>
+                        </div>
+
+                        <div class="d-grid gap-2 mt-4">
+                            {{ form.salvar(class="btn btn-warning btn-lg fw-bold py-3 rounded-pill shadow") }}
+                        </div>
+                    </form>
+                </div>
+                
+                <div class="card-footer bg-light text-center py-3">
+                    <small class="text-muted"><i class="fas fa-database me-1"></i> Conexão segura com MySQL 8.0</small>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Scripts para as máscaras (importante para o CPF não ir bagunçado pro banco) -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.mask/1.14.16/jquery.mask.min.js"></script>
+<script>
+    $(document).ready(function(){
+        $('#cpf').mask('000.000.000-00');
+        $('#cep').mask('00000-000');
+    });
+</script>
+
+{% endblock %}

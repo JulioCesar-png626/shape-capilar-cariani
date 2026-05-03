@@ -1,0 +1,30 @@
+<style>
+    /* 1. Gradiente Moderno */
+    .hero-section {
+        background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+        padding: 60px 0;
+        color: white;
+    }
+
+    /* 2. O truque da Margem Negativa */
+    .search-box {
+        background: #ffffff;
+        padding: 30px;
+        border-radius: 16px;
+        box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        margin-top: -50px; /* Isso faz ela "flutuar" sobre o gradiente */
+        z-index: 10;
+        position: relative;
+    }
+
+    /* 3. Cards Modernos */
+    .card-game {
+        border: none;
+        border-radius: 12px;
+        transition: transform 0.2s;
+        box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+    }
+    .card-game:hover {
+        transform: translateY(-5px);
+    }
+</style>
